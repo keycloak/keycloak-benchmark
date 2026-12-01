@@ -22,6 +22,11 @@ env:
   CLUSTER_PREFIX: ${{ inputs.clusterPrefix || format('gh-{0}', github.repository_owner) }}
   REGION: ${{ github.event.inputs.region || vars.AWS_DEFAULT_REGION }}
 
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
 jobs:
   single-site-undeploy:
     runs-on: ubuntu-latest
@@ -32,8 +37,7 @@ jobs:
       - name: Setup ROSA CLI
         uses: ./.github/actions/rosa-cli-setup
         with:
-          aws-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
           aws-default-region: ${{ vars.AWS_DEFAULT_REGION }}
           rosa-token: ${{ secrets.ROSA_TOKEN }}
 

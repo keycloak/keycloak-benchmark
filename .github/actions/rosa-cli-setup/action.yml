@@ -2,11 +2,8 @@ name: Setup ROSA and AWS CLI
 description: Installs and logs in to ROSA and AWS CLI tools
 
 inputs:
-  aws-key-id:
-    description: AWS Access Key ID
-    required: true
-  aws-secret-access-key:
-    description: AWS Access Key Secret
+  aws-role-arn:
+    description: ARN of the AWS IAM role to assume via GitHub OIDC
     required: true
   aws-default-region:
     description: Default AWS Region
@@ -19,12 +16,12 @@ runs:
   using: composite
   steps:
     - id: aws-configure
-      name: Configure AWS CLI
-      shell: bash
-      run: |
-        aws configure set aws_access_key_id ${{ inputs.aws-key-id }}
-        aws configure set aws_secret_access_key ${{ inputs.aws-secret-access-key }}
-        aws configure set region ${{ inputs.aws-default-region }}
+      name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      with:
+        role-to-assume: ${{ inputs.aws-role-arn }}
+        aws-region: ${{ inputs.aws-default-region }}
+        role-duration-seconds: 21600
 
     - id: rosa-cli-install
       name: Install ROSA CLI

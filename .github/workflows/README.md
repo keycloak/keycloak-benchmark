@@ -3,10 +3,10 @@
 ## Create secrets and variables
 
 1. Go to repository Settings -> Secrets and variables
-2. Create new secret `AWS_ACCESS_KEY_ID` with value of your AWS access key id.
-3. Create new secret `AWS_SECRET_ACCESS_KEY` with value of your AWS access key value.
-4. Create new secret `ROSA_TOKEN` with value of your ROSA token. See [Red Hat OpenShift Cluster Manager API](https://cloud.redhat.com/openshift/token) for more information.
-5. Create new variable `AWS_DEFAULT_REGION` with value of your preferred AWS region, for example, `eu-central-1`.
+2. Create new secret `AWS_ROLE_ARN` with the ARN of the IAM role the workflows assume via GitHub OIDC.
+   See [AWS access for CI](../scripts/aws/README.md) for how to create the role and its policy.
+3. Create new secret `ROSA_TOKEN` with value of your ROSA token. See [Red Hat OpenShift Cluster Manager API](https://cloud.redhat.com/openshift/token) for more information.
+4. Create new variable `AWS_DEFAULT_REGION` with value of your preferred AWS region, for example, `eu-central-1`.
 
 ## Create cluster
 

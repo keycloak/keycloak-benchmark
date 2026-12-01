@@ -52,6 +52,11 @@ on:
         type: string
         default: "a,b,c"
 
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
 jobs:
   meta:
     name: Metadata
@@ -71,8 +76,7 @@ jobs:
       - name: Setup ROSA CLI
         uses: ./.github/actions/rosa-cli-setup
         with:
-          aws-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
           aws-default-region: ${{ vars.AWS_DEFAULT_REGION }}
           rosa-token: ${{ secrets.ROSA_TOKEN }}
 
@@ -122,8 +126,7 @@ jobs:
       - name: Setup ROSA CLI
         uses: ./.github/actions/rosa-cli-setup
         with:
-          aws-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
           aws-default-region: ${{ vars.AWS_DEFAULT_REGION }}
           rosa-token: ${{ secrets.ROSA_TOKEN }}
 
@@ -164,8 +167,7 @@ jobs:
       - name: Setup ROSA CLI
         uses: ./.github/actions/rosa-cli-setup
         with:
-          aws-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
           aws-default-region: ${{ vars.AWS_DEFAULT_REGION }}
           rosa-token: ${{ secrets.ROSA_TOKEN }}
 
@@ -209,8 +211,7 @@ jobs:
       - name: Setup ROSA CLI
         uses: ./.github/actions/rosa-cli-setup
         with:
-          aws-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-role-arn: ${{ secrets.AWS_ROLE_ARN }}
           aws-default-region: ${{ vars.AWS_DEFAULT_REGION }}
           rosa-token: ${{ secrets.ROSA_TOKEN }}
 
