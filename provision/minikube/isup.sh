@@ -24,7 +24,6 @@ declare -A SERVICES=( \
  ["prometheus.${HOST}"]="" \
  ["jaeger.${HOST}"]="api/services" \
  ["kubebox.${HOST}"]="" \
- ["cryostat.${HOST}"]="" \
  )
 
 for SERVICE in "${!SERVICES[@]}"; do
@@ -37,8 +36,6 @@ for SERVICE in "${!SERVICES[@]}"; do
     kubectl wait --for=condition=Ready --timeout=300s  keycloak/keycloak -n keycloak
     kubectl wait --for=condition=RollingUpdate=False --timeout=1200s keycloak/keycloak -n keycloak
   fi
-
-  if [[ ${SERVICE} = cryostat* ]] && ! ${KC_CRYOSTAT}; then continue; fi
 
   until kubectl get ingress -A 2>/dev/null | grep ${SERVICE} >/dev/null && curl -k -f -v https://${SERVICE}/${SERVICES[${SERVICE}]} >/dev/null 2>/dev/null
   do

@@ -6,8 +6,7 @@
 == Overview
 
 Java Flight Recorder (JFR) records events of the Java Virtual Machine including thread dumps that can then be assembled to flame graphs and that can be used to analyze the performance.
-In a fully-fledged setup, xref:util/cryostat.adoc[] offers an automated way, and no custom Keycloak image is required.
-If such a setup is not available, follow these instructions to capture a JFR.
+Follow these instructions to capture a JFR.
 
 include::partial$note-not-async-profiling.adoc[]
 
@@ -119,7 +118,15 @@ The CLI option `--retries 999` helps to resume downloads for large files https:/
 
 == Analyzing the recording
 
-See xref:util/cryostat.adoc#analyzing-a-java-flight-recorder-recording[Analyzing a Java Flight Recorder recording] for details.
+Open the recording in https://www.jetbrains.com/idea/[IntelliJ Ultimate] (the community edition isn't sufficient), or use https://jdk.java.net/jmc/8/[Java Mission Control (JMC)] version 8.
+
+When opening it in IntelliJ Ultimate, choose the menu:Profiler[] tool window, and press the button btn:[Open Snapshot].
+Choose either the tab menu:Flame Graph[] or menu:Method List[].
+In the upper right corner the user can switch between CPU and memory profiling results.
+
+When opening it in JMC, select the menu item menu:Method Profiling[] or menu:Memory[].
+Unfortunately, the flame view seems to be broken in version 8.2.1 on Fedora; it is simply blank.
+Still, the list of methods provides some value.
 
 
 

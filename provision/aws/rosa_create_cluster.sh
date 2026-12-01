@@ -76,9 +76,8 @@ cd ${SCRIPT_DIR}
 ./rosa_oc_login.sh
 ../infinispan/install_operator.sh
 
-# cryostat operator depends on certmanager operator
+# tempo operator depends on certmanager operator
 ./rosa_install_certmanager_operator.sh
-./rosa_install_cryotstat_operator.sh
 
 ./rosa_install_tempo_operator.sh
 

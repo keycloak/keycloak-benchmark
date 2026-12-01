@@ -24,7 +24,6 @@ helm template --debug ${STARTDIR}/../../../provision/minikube/keycloak \
   --set infinispan.remoteStore.host=infinispan.keycloak.svc \
   --set infinispan.remoteStore.password=secure_password \
   --set jvmDebug=false \
-  --set cryostat=false \
   --set instances=3 \
   --set cpuRequests=2 \
   --set cpuLimits=6 \
@@ -49,7 +48,6 @@ helm template --debug ${STARTDIR}/../../../provision/minikube/keycloak \
   --set useAWSJDBCWrapper=true \
   --set multiSite=true \
   --set jvmDebug=false \
-  --set cryostat=false \
   --set heapInitMB=64 \
   --set heapMaxMB=512 \
   --set infinispan.customConfig=false \

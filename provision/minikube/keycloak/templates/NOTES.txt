@@ -1,9 +1,6 @@
 Keycloak will be available on https://keycloak-{{ .Values.namespace }}.{{ .Values.hostname }}
   user: admin
   password: {{ .Values.keycloakAdminPassword }}
-{{ if .Values.cryostat -}}
-Cryostat will be available on https://cryostat.{{ .Values.hostname }}
-{{ end -}}
 {{ if eq .Values.database "postgres" -}}
 {{ if .Values.nodePortsEnabled }}
 Connect to PostgreSQL on {{ .Values.hostname }}:{{ add 30009 (mul .Values.portOffset 100) }}

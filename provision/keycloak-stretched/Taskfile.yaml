@@ -32,7 +32,6 @@ env:
   KC_CPU_LIMITS: 6
   KC_INSTANCES: 3
   KC_DISABLE_STICKY_SESSION: "true"
-  KC_CRYOSTAT: "true"
   KC_IS_ACTIVE_PASSIVE: "false"
   KC_EXTERNAL_INFINISPAN: "false"
   KC_MEMORY_REQUESTS_MB: 3000
@@ -102,7 +101,6 @@ tasks:
           KC_DATABASE_URL:
             sh: cat /tmp/aurora-endpoint || echo ""
       - task: create-env-configmap
-      - task: wait-cryostat
       - task: wait-keycloak
 
 
@@ -138,30 +136,6 @@ tasks:
       - kubectl wait --for=condition=Available --timeout={{.TIMEOUT}}s deployments.apps/{{ default "keycloak-operator" .KC_OPERATOR_NAME }} -n "{{.NAMESPACE}}"
       - kubectl wait --for=condition=Ready --timeout={{.TIMEOUT}}s keycloaks.k8s.keycloak.org/keycloak -n "{{.NAMESPACE}}"
       - kubectl wait --for=condition=RollingUpdate=False --timeout={{.TIMEOUT}}s keycloaks.k8s.keycloak.org/keycloak -n "{{.NAMESPACE}}"
-    preconditions:
-      - test -f "{{.TASKFILE_DIR}}/../infinispan/.task/kubecfg/{{.ROSA_CLUSTER_NAME}}"
-
-  wait-cryostat:
-    desc: "Waits for Cryostat conditions"
-    internal: true
-    requires:
-      vars:
-        - ROSA_CLUSTER_NAME
-        - KC_NAMESPACE_PREFIX
-    vars:
-      NAMESPACE: "{{.KC_NAMESPACE_PREFIX}}keycloak"
-      TIMEOUT: "{{.TIMEOUT | default 1200}}"
-    env:
-      KUBECONFIG: "{{.TASKFILE_DIR}}/../infinispan/.task/kubecfg/{{.ROSA_CLUSTER_NAME}}"
-    cmds:
-      - |
-        if [ "{{.KC_CRYOSTAT}}" != "false" ]; then
-        echo "Waiting for Cryostat condition in ROSA cluster {{.ROSA_CLUSTER_NAME}} for {{.TIMEOUT}} seconds"
-        kubectl wait --for=condition=MainDeploymentProgressing --timeout={{.TIMEOUT}}s cryostats.operator.cryostat.io/cryostat -n "{{.NAMESPACE}}"
-        kubectl wait --for=condition=MainDeploymentAvailable --timeout={{.TIMEOUT}}s cryostats.operator.cryostat.io/cryostat -n "{{.NAMESPACE}}"
-        kubectl wait --for=condition=TLSSetupComplete --timeout={{.TIMEOUT}}s cryostats.operator.cryostat.io/cryostat -n "{{.NAMESPACE}}"
-        exit 0
-        fi
     preconditions:
       - test -f "{{.TASKFILE_DIR}}/../infinispan/.task/kubecfg/{{.ROSA_CLUSTER_NAME}}"
 

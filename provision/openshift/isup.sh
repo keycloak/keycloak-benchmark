@@ -21,12 +21,10 @@ MAXRETRIES=1200
 if [[ "${KC_HEALTH_HOSTNAME}" != '' ]]; then
   declare -A SERVICES=( \
    ["${KC_HEALTH_HOSTNAME}"]="realms/master/.well-known/openid-configuration" \
-   ["cryostat-${KC_NAMESPACE_PREFIX}keycloak.${KC_HOSTNAME_SUFFIX}"]="/" \
   )
 else
   declare -A SERVICES=( \
    ["keycloak-${KC_NAMESPACE_PREFIX}keycloak.${KC_HOSTNAME_SUFFIX}"]="realms/master/.well-known/openid-configuration" \
-   ["cryostat-${KC_NAMESPACE_PREFIX}keycloak.${KC_HOSTNAME_SUFFIX}"]="/" \
   )
 fi
 
@@ -40,8 +38,6 @@ for SERVICE in "${!SERVICES[@]}"; do
     kubectl wait --for=condition=Ready --timeout=1200s keycloaks.k8s.keycloak.org/keycloak -n "${KC_NAMESPACE_PREFIX}keycloak"
     kubectl wait --for=condition=RollingUpdate=False --timeout=1200s keycloaks.k8s.keycloak.org/keycloak -n "${KC_NAMESPACE_PREFIX}keycloak"
   fi
-
-  if [[ ${SERVICE} = cryostat* ]] && ! ${KC_CRYOSTAT}; then continue; fi
 
   until kubectl get route -n "${KC_NAMESPACE_PREFIX}keycloak" 2>/dev/null | grep ${SERVICE} >/dev/null && curl -k -f -v https://${SERVICE}/${SERVICES[${SERVICE}]} >/dev/null 2>/dev/null
   do
