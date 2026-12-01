@@ -23,7 +23,6 @@ declare -A SERVICES=( \
  ["grafana.${HOST}"]="" \
  ["prometheus.${HOST}"]="" \
  ["jaeger.${HOST}"]="api/services" \
- ["kubebox.${HOST}"]="" \
  )
 
 for SERVICE in "${!SERVICES[@]}"; do
