@@ -16,11 +16,25 @@ dotenv: ['.env']
 tasks:
   default:
     deps:
+      - cilium
       - gatlinguser
     cmds:
       - echo Keycloak is ready for load testing!
       - bash -c ./isup.sh
     silent: true
+
+  cilium:
+    # minikube re-applies its default Cilium configuration on start, which removes the settings needed for the ingress node ports.
+    status:
+      - test "$(kubectl -n kube-system get configmap cilium-config -o jsonpath='{.data.kube-proxy-replacement}')" == "true"
+      - test "$(kubectl -n kube-system get configmap cilium-config -o jsonpath='{.data.enable-node-port}')" == "true"
+    cmds:
+      - >
+        kubectl -n kube-system patch configmap cilium-config
+        --type merge
+        -p '{"data":{"enable-node-port":"true","kube-proxy-replacement":"true","devices":"eth+ br+","node-port-bind-protection":"false"}}'
+      - kubectl -n kube-system rollout restart daemonset/cilium
+      - kubectl -n kube-system rollout status daemonset/cilium --timeout=120s
 
   ipchange:
     deps:

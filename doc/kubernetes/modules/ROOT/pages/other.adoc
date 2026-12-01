@@ -106,12 +106,15 @@ To stop, run the following command:
 minikube stop
 ----
 
-To resume, run the following command.
+To resume, run the following command in the folder `provision/minikube`.
 
 [source,bash]
 ----
-minikube start
+./resume.sh
 ----
+
+This starts minikube and re-applies the Cilium configuration that `minikube start` resets.
+Without it, the ingress is not reachable on the minikube IP address after a restart.
 
 After minikube has been re-started, it might have a different IP address for the ingress.
 Due to that, all ingresses need to be updated.
