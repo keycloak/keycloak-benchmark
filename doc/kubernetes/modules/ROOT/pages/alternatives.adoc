@@ -2,22 +2,6 @@
 
 This paragraph describes some possible alternatives and how they differ from the current approach:
 
-Docker Compose::
-+
---
-* This setup would have been more minimal, as it wouldn't require a virtual machine for its setup.
-
-* Docker Compose would support CPU limits when running real Docker, but not Podman.
-
-* Docker Compose doesn't support templating so customizing different setups with different CPU limits is difficult while such templating is available with Helm for minikube.
-For the Grafana stack there is a good customizable Helm template with no such way for Docker Compose.
---
-+
-*Decision:* Go with minikube, while still keeping Docker Compose as a minimal setup for ad-hoc testing and to allow for a small effort solution for the community.
-(Proposed by Alexander Schwartz in May 2022)
-+
-*Scope:* Docker Compose will contain only Keycloak and a database, and will not contain a monitoring stack, and will not impose any CPU limits.
-
 OpenShift Local (formerly known as CodeReady Containers)::
 +
 --
